@@ -1,0 +1,21 @@
+spring:
+  autoconfigure:
+    exclude:
+      - org.apache.rocketmq.spring.autoconfigure.RocketMQAutoConfiguration
+  datasource:
+    url: jdbc:h2:mem:bdd;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    defer-datasource-initialization: true
+
+rocketmq:
+  name-server: localhost:9876
+  producer:
+    group: bdd-producer
+
+logging:
+  pattern:
+    level: "%5p [%X{correlationId:-}]"
